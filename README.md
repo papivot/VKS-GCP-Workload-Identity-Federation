@@ -156,7 +156,7 @@ gcloud iam workload-identity-pools providers describe "$PROVIDER_ID" \
 The Kubernetes identity that GCP sees is:
 `principal://iam.googleapis.com/projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/$POOL_ID/subject/system:serviceaccount:$APP_NAMESPACE:$KSA_NAME`
 
-### Option B (recommended): impersonate a GCP service account
+### Option A (recommended): impersonate a GCP service account
 Works with every Google API.
 
 ```bash
@@ -173,7 +173,7 @@ gcloud iam service-accounts add-iam-policy-binding "$IAM_SA_EMAIL" \
   --member="principal://iam.googleapis.com/projects/${PROJECT_NUMBER}/locations/global/workloadIdentityPools/${POOL_ID}/subject/system:serviceaccount:${APP_NAMESPACE}:${KSA_NAME}"
 ```
 
-### Option A: direct resource access
+### Option B: direct resource access
 No GCP service account. Not every Google service accepts federated principals directly.
 
 ```bash
@@ -186,7 +186,7 @@ gcloud projects add-iam-policy-binding "projects/${PROJECT_ID}" \
 ## 6. GCP: credential configuration file
 
 ```bash
-# Option B (impersonation)
+# Option A (impersonation)
 gcloud iam workload-identity-pools create-cred-config \
   "projects/${PROJECT_NUMBER}/locations/global/workloadIdentityPools/${POOL_ID}/providers/${PROVIDER_ID}" \
   --service-account="$IAM_SA_EMAIL" \
@@ -194,7 +194,7 @@ gcloud iam workload-identity-pools create-cred-config \
   --credential-source-type=text \
   --output-file=credential-configuration.json
 
-# Option A (direct): same command WITHOUT --service-account
+# Option B (direct): same command WITHOUT --service-account
 ```
 
 The file contains no secrets.
